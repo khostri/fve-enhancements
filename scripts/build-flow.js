@@ -6,8 +6,8 @@ const crypto = require('crypto');
 const { evaluateTick } = require('./watchdog-logic');
 const { validateFlow } = require('./validate-flow');
 
-// Flip to false only after the Task 4 dry-run rehearsal succeeds, then rerun this script.
-const DRY_RUN = true;
+// false = armed, as on the live device. For a new installation set it to true and rehearse an outage first.
+const DRY_RUN = false;
 
 function genId() {
     return crypto.randomBytes(8).toString('hex');

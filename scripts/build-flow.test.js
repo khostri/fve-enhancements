@@ -33,7 +33,7 @@ test('build-flow.js generates a flow with correct, safe action node content', ()
 
     const evalNode = flow.find(n => n.type === 'function' && n.name === 'Watchdog Evaluate');
     assert.ok(evalNode, 'Watchdog Evaluate function node not found');
-    assert.match(evalNode.func, /const DRY_RUN = true;/, 'generated flow should default to DRY_RUN = true');
+    assert.match(evalNode.func, /const DRY_RUN = false;/, 'generated flow should be armed (DRY_RUN = false), like the live flow');
     assert.match(
         evalNode.func,
         /lastMsgId/,
