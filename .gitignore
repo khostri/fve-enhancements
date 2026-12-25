@@ -1,1 +1,32 @@
 /working
+
+# --- from ai-base template: core ---
+# Claude Code local state
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+# Secrets (example and sample files are meant to be committed)
+.env
+.env.*
+!.env.example
+.envs/*
+!.envs/.env.sample
+# Local data and scratch — customer data never goes into git.
+# Contents are ignored, not the folder, so a data/.gitkeep can keep the folder in git.
+**/data/*
+!**/data/.gitkeep
+tmp/
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+# --- from ai-base template: python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/

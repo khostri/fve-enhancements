@@ -1,0 +1,29 @@
+# ruff config from the ai-base template. The version is pinned in environment.yml; change the
+# version or the rule selection only on purpose, never as part of other work.
+# Ruff uses the nearest config to each file: a [tool.ruff] section in a nearer pyproject.toml
+# (for example backend/pyproject.toml) replaces this file completely for everything below it,
+# with no merging. Keep one config, or add `extend = "../ruff.toml"` to the nearer one.
+
+line-length = 100          # wider than black's 88; long names and SQL fit
+# The repo's minimum Python, not the newest: py314 matches python=3.14 in environment.yml for a
+# new repo. An existing repo sets its own (requires-python, CI or the Dockerfile): with py314 the
+# formatter rewrites `except (A, B):` to 3.14-only syntax, and UP fixes can do the same.
+target-version = "py314"
+
+[lint]
+# Explicit selection: newer ruff versions turn on more rules by default, so an empty select
+# gives different results on different machines.
+select = [
+  "E4", "E7", "E9",  # pycodestyle errors that the formatter does not fix
+  "F",               # pyflakes: unused imports and names, undefined names
+  "I",               # isort: import order
+  "UP",              # pyupgrade: syntax for the target Python version
+  "B",               # flake8-bugbear: likely bugs
+]
+ignore = [
+  "B008",            # function call in a default: FastAPI Depends() and Typer Option() need it
+]
+# Opt-in, not on by default: add "DTZ" (naive datetimes) to select in repos that handle time zones.
+
+[format]
+# Defaults: black-compatible (double quotes, spaces, magic trailing comma).

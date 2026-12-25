@@ -1,0 +1,25 @@
+# --- from ai-base template: core ---
+# Text files are stored with LF, whatever the checkout machine does.
+# Keep this line above every specific rule: the last matching line wins.
+* text=auto eol=lf
+
+# Windows batch files break with LF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Office, Power BI, images and archives are binary: never diff or convert them
+*.xls binary
+*.xlsx binary
+*.xlsm binary
+*.docx binary
+*.pptx binary
+*.pbix binary
+*.pbit binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.7z binary

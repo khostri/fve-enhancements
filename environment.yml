@@ -1,0 +1,21 @@
+name: fve-enhancements
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+  # Compiled packages from conda-forge, never from pip. Uncomment what the repo needs
+  # (numpy comes with pandas; no need to list it).
+  # - pandas
+  # - pyarrow
+  # - ipykernel        # notebooks in VS Code
+  # - nbstripout       # required with the notebooks stack: strips outputs before commit
+  # - python-dotenv    # load .env into the environment
+  # Dev tooling — the global python rule runs these before a change is done.
+  # ruff is pinned: newer versions change results. Rules live in ruff.toml. On Windows the
+  # binary is <env>\Library\bin\ruff.exe (`python -m ruff` does not work with the conda package).
+  - ruff=0.17.0
+  - pytest
+  - pip
+# Then install packages with the env's own interpreter — never a bare `pip`:
+#   with a pyproject.toml:   ~/miniforge3/envs/fve-enhancements/python.exe -m pip install --no-cache-dir -e ".[dev]"
+#   with requirements.txt:   ~/miniforge3/envs/fve-enhancements/python.exe -m pip install --no-cache-dir -r requirements.txt
