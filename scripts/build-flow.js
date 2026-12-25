@@ -99,7 +99,8 @@ const flow = [
         z: tabId,
         g: groupCheckId,
         name: 'Tick (30s)',
-        props: [],
+        // The http request node has no timeout property of its own; it reads msg.requestTimeout (default 120 s).
+        props: [{ p: 'requestTimeout', v: '5000', vt: 'num' }],
         repeat: '30',
         crontab: '',
         once: true,
@@ -124,7 +125,6 @@ const flow = [
         insecureHTTPParser: false,
         authType: '',
         senderr: false,
-        reqTimeout: 5000,
         headers: [],
         x: 300, y: 100,
         wires: [[evalId]]

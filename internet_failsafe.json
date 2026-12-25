@@ -52,7 +52,13 @@
         "z": "449f3aedf0f77d65",
         "g": "0797247683b80486",
         "name": "Tick (30s)",
-        "props": [],
+        "props": [
+            {
+                "p": "requestTimeout",
+                "v": "5000",
+                "vt": "num"
+            }
+        ],
         "repeat": "30",
         "crontab": "",
         "once": true,
@@ -82,7 +88,6 @@
         "insecureHTTPParser": false,
         "authType": "",
         "senderr": false,
-        "reqTimeout": 5000,
         "headers": [],
         "x": 300,
         "y": 100,

@@ -73,3 +73,18 @@ test('build-flow.js wires a dynamic dbus restore action for solar chargers', () 
         'Watchdog Evaluate output 3 must wire to the solar charger restore exec node'
     );
 });
+
+test('build-flow.js sets the 5s request timeout on the message, where Node-RED reads it', () => {
+    execFileSync('node', ['scripts/build-flow.js'], { cwd: REPO_ROOT });
+    const flow = JSON.parse(fs.readFileSync(OUTPUT_PATH, 'utf8'));
+
+    const tick = flow.find(n => n.type === 'inject' && n.name === 'Tick (30s)');
+    assert.deepEqual(tick.props, [{ p: 'requestTimeout', v: '5000', vt: 'num' }]);
+
+    const check = flow.find(n => n.type === 'http request');
+    assert.equal(
+        Object.prototype.hasOwnProperty.call(check, 'reqTimeout'),
+        false,
+        'the http request node ignores a reqTimeout property; only msg.requestTimeout works'
+    );
+});
